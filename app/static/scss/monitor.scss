@@ -1,0 +1,112 @@
+$bg-dark: #0b1120;
+$panel-bg: rgba(248, 250, 252, 0.96);
+$border-light: rgba(148, 163, 184, 0.35);
+$text-main: #1c2127;
+$log-bg: #0f172a;
+$log-border: #334155;
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px 16px;
+  color: $text-main;
+  background-color: $bg-dark;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(34, 197, 94, 0.1), transparent 40%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+}
+
+.panel {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: $panel-bg;
+  border: 1px solid $border-light;
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+
+  h2 {
+    margin: 0 0 14px;
+  }
+}
+
+.toolbar,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+select,
+button {
+  padding: 8px 12px;
+  border: 1px solid #c5cfd9;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #eaf0f6;
+}
+
+.status {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #e5e7eb;
+
+  &.connected {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  &.disconnected {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+}
+
+#log-window {
+  height: 430px;
+  overflow-y: auto;
+  background: $log-bg;
+  color: #e2e8f0;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid $log-border;
+
+  .log-line {
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    word-break: break-word;
+  }
+
+  .lvl-INFO {
+    color: #4ade80;
+  }
+
+  .lvl-WARNING {
+    color: #facc15;
+  }
+
+  .lvl-ERROR {
+    color: #f87171;
+  }
+
+  .meta {
+    color: #94a3b8;
+  }
+}
