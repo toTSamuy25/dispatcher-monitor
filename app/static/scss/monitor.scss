@@ -1,17 +1,10 @@
-$bg-dark: #0b1120;
-$panel-bg: rgba(248, 250, 252, 0.96);
-$border-light: rgba(148, 163, 184, 0.35);
-$text-main: #1c2127;
-$log-bg: #0f172a;
-$log-border: #334155;
-
 body {
   font-family: Arial, sans-serif;
   min-height: 100vh;
   margin: 0;
   padding: 28px 16px;
-  color: $text-main;
-  background-color: $bg-dark;
+  color: #1c2127;
+  background-color: #0b1120;
   background-image:
     radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 45%),
     radial-gradient(circle at 85% 0%, rgba(34, 197, 94, 0.1), transparent 40%),
@@ -25,8 +18,8 @@ body {
   margin: 0 auto;
   padding: 22px 24px;
   border-radius: 12px;
-  background: $panel-bg;
-  border: 1px solid $border-light;
+  background: rgba(248, 250, 252, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.35);
   box-shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
 
   h2 {
@@ -79,14 +72,14 @@ button:hover {
 #log-window {
   height: 430px;
   overflow-y: auto;
-  background: $log-bg;
+  background: #0f172a;
   color: #e2e8f0;
   font-family: Consolas, Monaco, monospace;
   font-size: 13px;
   line-height: 1.5;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid $log-border;
+  border: 1px solid #334155;
 
   .log-line {
     padding: 4px 0;
