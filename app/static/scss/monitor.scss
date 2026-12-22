@@ -50,25 +50,6 @@ button:hover {
   background: #eaf0f6;
 }
 
-.status {
-  margin-left: auto;
-  font-size: 13px;
-  font-weight: bold;
-  padding: 4px 10px;
-  border-radius: 12px;
-  background: #e5e7eb;
-
-  &.connected {
-    background: #dcfce7;
-    color: #166534;
-  }
-
-  &.disconnected {
-    background: #fee2e2;
-    color: #991b1b;
-  }
-}
-
 #log-window {
   height: 430px;
   overflow-y: auto;

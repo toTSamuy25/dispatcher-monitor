@@ -21,7 +21,6 @@
       <button type="button" data-level="WARNING" data-type="delay" data-msg="Отставание от графика на 4 мин">Задержка рейса</button>
       <button type="button" data-level="ERROR" data-type="validator_error" data-msg="Потеря связи с валидатором">Сбой оборудования</button>
       <button type="button" id="clear-btn">Очистить экран</button>
-      <span id="ws-status" class="status disconnected">disconnected</span>
     </div>
 
     <div class="filters">
@@ -39,7 +38,6 @@
 
   <script>
     const logWindow = document.getElementById("log-window");
-    const statusBadge = document.getElementById("ws-status");
     const routeSelect = document.getElementById("route-select");
     const levelFilter = document.getElementById("level-filter");
     const clearBtn = document.getElementById("clear-btn");
@@ -83,25 +81,16 @@
     }
 
     async function sendEvent(level, eventType, message) {
-      const res = await fetch("/api/events", {
+      await fetch("/api/events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ level, event_type: eventType, route: routeSelect.value, message })
       });
-      if (!res.ok) {
-        statusBadge.textContent = `error ${res.status}`;
-        statusBadge.className = "status disconnected";
-      }
     }
 
     function connectWebSocket() {
       const scheme = location.protocol === "https:" ? "wss:" : "ws:";
       const ws = new WebSocket(`${scheme}//${location.host}/ws`);
-
-      ws.onopen = () => {
-        statusBadge.textContent = "connected";
-        statusBadge.className = "status connected";
-      };
 
       ws.onmessage = (event) => {
         try {
@@ -117,8 +106,6 @@
       };
 
       ws.onclose = () => {
-        statusBadge.textContent = "disconnected";
-        statusBadge.className = "status disconnected";
         setTimeout(connectWebSocket, 2000);
       };
     }
